@@ -120,11 +120,29 @@ def instance_credentials(instance_name):
         "success": True,
         "store_name": data.get("store_name"),
         "local_url": data.get("local_url"),
+        "wp_admin_url": data.get("wp_admin_url"),
         "wp_admin_user": data.get("wp_admin_user"),
         "wp_admin_password": data.get("wp_admin_password"),
         "database_name": data.get("database_name"),
         "database_user": data.get("database_user"),
         "database_password": data.get("database_password")
+    })
+
+
+@bp.route('/instances/errors/<instance_name>')
+def instance_errors(instance_name):
+    docs = list(db.collection("instancias").where("instance_name", "==", instance_name).limit(1).stream())
+    if not docs:
+        return jsonify({"success": False, "message": "Instancia no encontrada"}), 404
+    data = docs[0].to_dict() or {}
+    return jsonify({
+        "success": True,
+        "status": data.get("status"),
+        "installation_step": data.get("installation_step"),
+        "installation_progress": data.get("installation_progress"),
+        "last_error": data.get("last_error", ""),
+        "plugin_warnings": data.get("plugin_warnings", []),
+        "installation_logs": data.get("installation_logs", []),
     })
 
 
@@ -152,9 +170,10 @@ def delete_instance(name):
             down_cmd = _docker_compose_command() + ["-f", str(compose_path), "down", "-v", "--remove-orphans"]
             subprocess.run(down_cmd, cwd=str(instance_dir), check=False, capture_output=True, text=True)
 
-        container_name = instancia.get("instance_name", name)
+        container_name = instancia.get("wordpress_container") or instancia.get("instance_name", name)
+        db_container = instancia.get("database_container") or f"{container_name}_db"
         subprocess.run(["docker", "rm", "-f", container_name], check=False, capture_output=True, text=True)
-        subprocess.run(["docker", "rm", "-f", f"{container_name}_db"], check=False, capture_output=True, text=True)
+        subprocess.run(["docker", "rm", "-f", db_container], check=False, capture_output=True, text=True)
 
         if instance_dir.exists():
             shutil.rmtree(instance_dir, ignore_errors=True)

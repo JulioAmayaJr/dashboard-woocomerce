@@ -1,5 +1,351 @@
-{% extends "base.html" %} {% block title %}Tiendas WooCommerce - Cajita{% endblock %} {%
-block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
+{% extends "base.html" %} {% block title %}Tiendas WooCommerce - Cajita
+<div id="credentialsModal" class="credentials-modal hidden">
+  <div class="credentials-card">
+    <div class="credentials-header">
+      <h3>Credenciales</h3>
+      <button type="button" class="credentials-close" onclick="closeCredentialsModal()">×</button>
+    </div>
+
+    <div class="credentials-body">
+      <div class="credential-item">
+        <label>URL tienda</label>
+        <div class="credential-copy">
+          <input id="cred-store-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-store-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Admin URL</label>
+        <div class="credential-copy">
+          <input id="cred-admin-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-admin-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-password')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Base de datos</label>
+        <div class="credential-copy">
+          <input id="cred-db-name" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-name')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-password')">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.credentials-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.credentials-modal.hidden {
+  display: none;
+}
+
+.credentials-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.credentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.credentials-header h3 {
+  margin: 0;
+}
+
+.credentials-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.credentials-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.credential-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.credential-copy {
+  display: flex;
+  gap: 10px;
+}
+
+.credential-copy input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f9fafb;
+}
+
+.credential-copy button {
+  border: none;
+  background: #111827;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
+
+<script>
+function closeCredentialsModal() {
+  document.getElementById("credentialsModal").classList.add("hidden");
+}
+
+async function copyCredential(id) {
+  const input = document.getElementById(id);
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+  } catch (error) {
+    input.select();
+    document.execCommand("copy");
+  }
+}
+
+window.addEventListener("click", function (event) {
+  const modal = document.getElementById("credentialsModal");
+
+  if (event.target === modal) {
+    closeCredentialsModal();
+  }
+});
+</script>
+
+{% endblock %} {%
+block page_title %}Tiendas WooCommerce
+<div id="credentialsModal" class="credentials-modal hidden">
+  <div class="credentials-card">
+    <div class="credentials-header">
+      <h3>Credenciales</h3>
+      <button type="button" class="credentials-close" onclick="closeCredentialsModal()">×</button>
+    </div>
+
+    <div class="credentials-body">
+      <div class="credential-item">
+        <label>URL tienda</label>
+        <div class="credential-copy">
+          <input id="cred-store-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-store-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Admin URL</label>
+        <div class="credential-copy">
+          <input id="cred-admin-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-admin-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-password')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Base de datos</label>
+        <div class="credential-copy">
+          <input id="cred-db-name" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-name')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-password')">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.credentials-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.credentials-modal.hidden {
+  display: none;
+}
+
+.credentials-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.credentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.credentials-header h3 {
+  margin: 0;
+}
+
+.credentials-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.credentials-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.credential-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.credential-copy {
+  display: flex;
+  gap: 10px;
+}
+
+.credential-copy input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f9fafb;
+}
+
+.credential-copy button {
+  border: none;
+  background: #111827;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
+
+<script>
+function closeCredentialsModal() {
+  document.getElementById("credentialsModal").classList.add("hidden");
+}
+
+async function copyCredential(id) {
+  const input = document.getElementById(id);
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+  } catch (error) {
+    input.select();
+    document.execCommand("copy");
+  }
+}
+
+window.addEventListener("click", function (event) {
+  const modal = document.getElementById("credentialsModal");
+
+  if (event.target === modal) {
+    closeCredentialsModal();
+  }
+});
+</script>
+
+{% endblock %} {% block content %}
 
 <link
   rel="stylesheet"
@@ -70,6 +416,179 @@ block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
   </div>
 </div>
 
+
+<div id="credentialsModal" class="credentials-modal hidden">
+  <div class="credentials-card">
+    <div class="credentials-header">
+      <h3>Credenciales</h3>
+      <button type="button" class="credentials-close" onclick="closeCredentialsModal()">×</button>
+    </div>
+
+    <div class="credentials-body">
+      <div class="credential-item">
+        <label>URL tienda</label>
+        <div class="credential-copy">
+          <input id="cred-store-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-store-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Admin URL</label>
+        <div class="credential-copy">
+          <input id="cred-admin-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-admin-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-password')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Base de datos</label>
+        <div class="credential-copy">
+          <input id="cred-db-name" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-name')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-password')">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.credentials-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.credentials-modal.hidden {
+  display: none;
+}
+
+.credentials-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.credentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.credentials-header h3 {
+  margin: 0;
+}
+
+.credentials-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.credentials-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.credential-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.credential-copy {
+  display: flex;
+  gap: 10px;
+}
+
+.credential-copy input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f9fafb;
+}
+
+.credential-copy button {
+  border: none;
+  background: #111827;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
+
+<script>
+function closeCredentialsModal() {
+  document.getElementById("credentialsModal").classList.add("hidden");
+}
+
+async function copyCredential(id) {
+  const input = document.getElementById(id);
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+  } catch (error) {
+    input.select();
+    document.execCommand("copy");
+  }
+}
+
+window.addEventListener("click", function (event) {
+  const modal = document.getElementById("credentialsModal");
+
+  if (event.target === modal) {
+    closeCredentialsModal();
+  }
+});
+</script>
+
 {% endblock %} {% block scripts %}
 <script>
   document.addEventListener("DOMContentLoaded", function () {
@@ -96,6 +615,10 @@ block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
       return "badge-pending";
     }
 
+    function esc(text) {
+      return String(text || "").replaceAll('"', "&quot;");
+    }
+
     function renderPaginatedInstances(instances) {
       const tbody = document.querySelector(".site-table tbody");
       tbody.innerHTML = "";
@@ -106,17 +629,23 @@ block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
 
       paginated.forEach((instance) => {
         const row = document.createElement("tr");
+        const canOpen = instance.ready === true && instance.status === "Activa";
+        const statusText = instance.installation_step && instance.status !== "Activa" && instance.status !== "Error"
+          ? `${instance.status} - ${instance.installation_step} (${instance.installation_progress || 0}%)`
+          : (instance.status || "-");
         row.innerHTML = `
           <td data-label="Tienda">${instance.store_name || "-"}</td>
           <td data-label="Encargado">${instance.manager_name || "-"}</td>
           <td data-label="Correo">${instance.email || "-"}</td>
           <td data-label="URL local">${instance.local_url || "-"}</td>
-          <td data-label="Estado"><span class="badge ${statusClass(instance.status)}">${instance.status || "-"}</span></td>
+          <td data-label="Estado"><span class="badge ${statusClass(instance.status)}">${statusText}</span></td>
           <td data-label="Fecha">${instance.created_at || "-"}</td>
           <td data-label="Acciones">
             <div class="button-group">
-              <a href="${instance.local_url || "#"}" target="_blank" class="button view small">Abrir tienda</a>
+              ${canOpen ? `<a href="${esc(instance.local_url)}" target="_blank" class="button view small">Abrir tienda</a>` : `<button type="button" class="button gray small" disabled>Abrir tienda</button>`}
+              ${canOpen ? `<a href="${esc(instance.wp_admin_url || (instance.local_url + "/wp-admin"))}" target="_blank" class="button view small">Abrir admin</a>` : `<button type="button" class="button gray small" disabled>Abrir admin</button>`}
               <button type="button" class="button gray small" data-cred="${instance.instance_name}">Ver credenciales</button>
+              <button type="button" class="button gray small" data-error="${instance.instance_name}">Ver errores</button>
               <form method="post" action="/instances/delete/${instance.instance_name}" style="display:inline" onsubmit="return confirm('¿Eliminar tienda?');">
                 <button class="button gray small" type="submit">Eliminar</button>
               </form>
@@ -135,16 +664,45 @@ block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
           try {
             const res = await fetch(`/instances/credentials/${btn.dataset.cred}`);
             const data = await res.json();
+
             if (!res.ok || !data.success) {
               throw new Error(data.message || "No se pudieron obtener credenciales.");
             }
+
+            document.getElementById("cred-store-url").value = data.local_url || "";
+            document.getElementById("cred-admin-url").value = data.wp_admin_url || "";
+            document.getElementById("cred-user").value = data.wp_admin_user || "";
+            document.getElementById("cred-password").value = data.wp_admin_password || "";
+            document.getElementById("cred-db-name").value = data.database_name || "";
+            document.getElementById("cred-db-user").value = data.database_user || "";
+            document.getElementById("cred-db-password").value = data.database_password || "";
+
+            document.getElementById("credentialsModal").classList.remove("hidden");
+          } catch (error) {
+            alert(`Error: ${error.message}`);
+          }
+        });
+      });
+
+      tbody.querySelectorAll("button[data-error]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            const res = await fetch(`/instances/errors/${btn.dataset.error}`);
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+              throw new Error(data.message || "No se pudieron obtener errores.");
+            }
+            const warnings = (data.plugin_warnings || []).length
+              ? `\nAdvertencias:\n- ${(data.plugin_warnings || []).join("\n- ")}`
+              : "";
+            const logs = (data.installation_logs || []).length
+              ? `\n\nLogs:\n- ${(data.installation_logs || []).join("\n- ")}`
+              : "";
             alert(
-              `URL: ${data.local_url}\n` +
-                `WP admin: ${data.wp_admin_user}\n` +
-                `WP password: ${data.wp_admin_password}\n` +
-                `DB: ${data.database_name}\n` +
-                `DB user: ${data.database_user}\n` +
-                `DB password: ${data.database_password}`
+              `Estado: ${data.status || "-"}\n` +
+              `Paso: ${data.installation_step || "-"}\n` +
+              `Progreso: ${data.installation_progress ?? "-"}%\n` +
+              `Error: ${data.last_error || "Sin detalle"}${warnings}${logs}`
             );
           } catch (error) {
             alert(`Error: ${error.message}`);
@@ -214,7 +772,180 @@ block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
     });
 
     refreshInstances();
-    setInterval(refreshInstances, 30000);
+    setInterval(refreshInstances, 3000);
   });
 </script>
+
+<div id="credentialsModal" class="credentials-modal hidden">
+  <div class="credentials-card">
+    <div class="credentials-header">
+      <h3>Credenciales</h3>
+      <button type="button" class="credentials-close" onclick="closeCredentialsModal()">×</button>
+    </div>
+
+    <div class="credentials-body">
+      <div class="credential-item">
+        <label>URL tienda</label>
+        <div class="credential-copy">
+          <input id="cred-store-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-store-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Admin URL</label>
+        <div class="credential-copy">
+          <input id="cred-admin-url" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-admin-url')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña WordPress</label>
+        <div class="credential-copy">
+          <input id="cred-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-password')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Base de datos</label>
+        <div class="credential-copy">
+          <input id="cred-db-name" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-name')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Usuario BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-user" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-user')">Copiar</button>
+        </div>
+      </div>
+
+      <div class="credential-item">
+        <label>Contraseña BD</label>
+        <div class="credential-copy">
+          <input id="cred-db-password" type="text" readonly />
+          <button type="button" onclick="copyCredential('cred-db-password')">Copiar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.credentials-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  padding: 20px;
+}
+
+.credentials-modal.hidden {
+  display: none;
+}
+
+.credentials-card {
+  width: 100%;
+  max-width: 620px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 22px;
+}
+
+.credentials-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.credentials-header h3 {
+  margin: 0;
+}
+
+.credentials-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.credentials-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.credential-item label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.credential-copy {
+  display: flex;
+  gap: 10px;
+}
+
+.credential-copy input {
+  flex: 1;
+  height: 44px;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: #f9fafb;
+}
+
+.credential-copy button {
+  border: none;
+  background: #111827;
+  color: #fff;
+  border-radius: 12px;
+  padding: 0 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+</style>
+
+<script>
+function closeCredentialsModal() {
+  document.getElementById("credentialsModal").classList.add("hidden");
+}
+
+async function copyCredential(id) {
+  const input = document.getElementById(id);
+
+  try {
+    await navigator.clipboard.writeText(input.value);
+  } catch (error) {
+    input.select();
+    document.execCommand("copy");
+  }
+}
+
+window.addEventListener("click", function (event) {
+  const modal = document.getElementById("credentialsModal");
+
+  if (event.target === modal) {
+    closeCredentialsModal();
+  }
+});
+</script>
+
 {% endblock %}
