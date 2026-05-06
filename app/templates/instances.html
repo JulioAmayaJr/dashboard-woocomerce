@@ -1,0 +1,220 @@
+{% extends "base.html" %} {% block title %}Tiendas WooCommerce - Cajita{% endblock %} {%
+block page_title %}Tiendas WooCommerce{% endblock %} {% block content %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='style/instancias.css') }}"
+/>
+
+<div class="header">
+  <div class="input-wrapper">
+    <input type="text" id="search-input" placeholder="Buscar tienda..." />
+  </div>
+  <form id="instance-form" style="display: flex; gap: 8px">
+    <div class="input-wrapper">
+      <input
+        id="store-name"
+        type="text"
+        name="store_name"
+        placeholder="Nombre de tienda"
+        required
+      />
+    </div>
+    <div class="input-wrapper">
+      <input
+        id="manager-name"
+        type="text"
+        name="manager_name"
+        placeholder="Nombre del encargado"
+        required
+      />
+    </div>
+    <div class="input-wrapper">
+      <select id="gender" name="gender" required>
+        <option value="">Sexo</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Prefiero no decirlo">Prefiero no decirlo</option>
+      </select>
+    </div>
+    <div class="input-wrapper">
+      <input id="email" type="email" name="email" placeholder="Correo" required />
+    </div>
+    <button type="submit" class="button black">Crear tienda</button>
+  </form>
+  <div id="custom-flash" style="display: none"></div>
+</div>
+
+<div class="card">
+  <div class="table-responsive">
+    <table class="site-table">
+      <thead>
+        <tr>
+          <th>Tienda</th>
+          <th>Encargado</th>
+          <th>Correo</th>
+          <th>URL local</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="pagination text-center">
+    <button id="prevPage" class="button small" disabled>Anterior</button>
+    <span id="pageIndicator">Página 1</span>
+    <button id="nextPage" class="button small">Siguiente</button>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    let currentPage = 1;
+    const rowsPerPage = 7;
+    let allInstances = [];
+
+    const searchInput = document.getElementById("search-input");
+    searchInput.addEventListener("input", function () {
+      const searchTerm = this.value.toLowerCase();
+      const filtered = allInstances.filter(
+        (instance) =>
+          (instance.store_name || "").toLowerCase().includes(searchTerm) ||
+          (instance.email || "").toLowerCase().includes(searchTerm) ||
+          (instance.local_url || "").toLowerCase().includes(searchTerm)
+      );
+      currentPage = 1;
+      renderPaginatedInstances(filtered);
+    });
+
+    function statusClass(status) {
+      if (status === "Activa") return "badge-active";
+      if (status === "Error") return "badge-stopped";
+      return "badge-pending";
+    }
+
+    function renderPaginatedInstances(instances) {
+      const tbody = document.querySelector(".site-table tbody");
+      tbody.innerHTML = "";
+
+      const start = (currentPage - 1) * rowsPerPage;
+      const end = start + rowsPerPage;
+      const paginated = instances.slice(start, end);
+
+      paginated.forEach((instance) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td data-label="Tienda">${instance.store_name || "-"}</td>
+          <td data-label="Encargado">${instance.manager_name || "-"}</td>
+          <td data-label="Correo">${instance.email || "-"}</td>
+          <td data-label="URL local">${instance.local_url || "-"}</td>
+          <td data-label="Estado"><span class="badge ${statusClass(instance.status)}">${instance.status || "-"}</span></td>
+          <td data-label="Fecha">${instance.created_at || "-"}</td>
+          <td data-label="Acciones">
+            <div class="button-group">
+              <a href="${instance.local_url || "#"}" target="_blank" class="button view small">Abrir tienda</a>
+              <button type="button" class="button gray small" data-cred="${instance.instance_name}">Ver credenciales</button>
+              <form method="post" action="/instances/delete/${instance.instance_name}" style="display:inline" onsubmit="return confirm('¿Eliminar tienda?');">
+                <button class="button gray small" type="submit">Eliminar</button>
+              </form>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+
+      document.getElementById("pageIndicator").textContent = `Página ${currentPage}`;
+      document.getElementById("prevPage").disabled = currentPage === 1;
+      document.getElementById("nextPage").disabled = end >= instances.length;
+
+      tbody.querySelectorAll("button[data-cred]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            const res = await fetch(`/instances/credentials/${btn.dataset.cred}`);
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+              throw new Error(data.message || "No se pudieron obtener credenciales.");
+            }
+            alert(
+              `URL: ${data.local_url}\n` +
+                `WP admin: ${data.wp_admin_user}\n` +
+                `WP password: ${data.wp_admin_password}\n` +
+                `DB: ${data.database_name}\n` +
+                `DB user: ${data.database_user}\n` +
+                `DB password: ${data.database_password}`
+            );
+          } catch (error) {
+            alert(`Error: ${error.message}`);
+          }
+        });
+      });
+    }
+
+    function refreshInstances() {
+      fetch("/instances/json")
+        .then((response) => response.json())
+        .then((data) => {
+          allInstances = data.instances || [];
+          renderPaginatedInstances(allInstances);
+        })
+        .catch((error) => console.error("Error al refrescar tiendas:", error));
+    }
+
+    document.getElementById("prevPage").addEventListener("click", () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderPaginatedInstances(allInstances);
+      }
+    });
+
+    document.getElementById("nextPage").addEventListener("click", () => {
+      const totalPages = Math.ceil(allInstances.length / rowsPerPage);
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderPaginatedInstances(allInstances);
+      }
+    });
+
+    const form = document.getElementById("instance-form");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const payload = new URLSearchParams(new FormData(form));
+
+      showLoadingModal();
+      try {
+        const response = await fetch("/instances/new", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: payload,
+        });
+        const data = await response.json();
+        const flashBox = document.getElementById("custom-flash");
+        flashBox.className = response.ok ? "success" : "error";
+        flashBox.textContent = data.message;
+        flashBox.style.display = "block";
+        setTimeout(() => flashBox.classList.add("show"), 10);
+        setTimeout(() => {
+          flashBox.classList.remove("show");
+          setTimeout(() => (flashBox.style.display = "none"), 400);
+        }, 4000);
+
+        if (response.ok && data.status === "success") {
+          form.reset();
+          currentPage = 1;
+          refreshInstances();
+        }
+      } catch (error) {
+        alert("Error al crear la tienda: " + error.message);
+      } finally {
+        hideLoadingModal();
+      }
+    });
+
+    refreshInstances();
+    setInterval(refreshInstances, 30000);
+  });
+</script>
+{% endblock %}

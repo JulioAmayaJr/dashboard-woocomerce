@@ -1,0 +1,65 @@
+<style>
+  
+</style>
+
+{% extends "base.html" %}
+{% block title %}Instances Logs - Cajita{% endblock %}
+{% block page_title %}Logs{% endblock %}
+
+{% block content %}
+
+<link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style/logs.css') }}"
+    />
+
+<div class="header">
+  <h1>Logs de {{ instance_name }}</h1>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden">
+  <div class="console">
+    <pre id="log-content">Cargando logs...</pre>
+  </div>
+</div>
+
+
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const logContent = document.getElementById('log-content');
+  const consoleContainer = document.querySelector('.console');
+
+  fetch(`/instances/logs-data/{{ instance_name }}`)
+    .then(response => {
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+
+      function read() {
+        reader.read().then(({ done, value }) => {
+          if (done) {
+            console.log('Stream cerrado');
+            return;
+          }
+          const text = decoder.decode(value, { stream: true });
+          if (text.trim()) {
+            logContent.textContent += text;
+           
+            consoleContainer.scrollTop = consoleContainer.scrollHeight;
+          }
+          read();
+        });
+      }
+
+      read();
+    })
+    .catch(error => {
+      console.error('Error en el stream:', error);
+      logContent.textContent = 'Error al cargar logs.';
+    });
+});
+</script>
+{% endblock %}

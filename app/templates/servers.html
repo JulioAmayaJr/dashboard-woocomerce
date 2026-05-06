@@ -1,0 +1,181 @@
+{% extends "base.html" %} {% block title %}Servidores - Cajita{% endblock %} {%
+block page_title %}Servidores{% endblock %} {% block content %}
+
+<link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='style/server.css') }}"
+/>
+<link
+  rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+  integrity="sha512-..."
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+/>
+
+<div class="header">
+  <div></div>
+  <form
+    id="server-form"
+    style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px"
+  >
+    <div class="input-wrapper">
+      <input
+        type="text"
+        name="name"
+        placeholder="Nombre del servidor"
+        required
+      />
+    </div>
+
+    <div class="input-wrapper">
+      <input type="text" name="ip" placeholder="IP del servidor" required />
+    </div>
+    <div class="input-wrapper">
+      <input
+        type="text"
+        name="username"
+        placeholder="Usuario SSH (ej. root)"
+        required
+      />
+    </div>
+    <div class="input-wrapper">
+      <input
+        type="password"
+        name="password"
+        placeholder="Contraseña SSH"
+        required
+      />
+    </div>
+
+    <button type="submit" class="boton button black">Agregar servidor</button>
+  </form>
+</div>
+
+<div class="card">
+  <table class="site-table">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>IP</th>
+        <th>Usuario</th>
+
+        <th>Activo</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody id="servers-table-body">
+      <!-- Rellenado por JS -->
+    </tbody>
+  </table>
+</div>
+
+<div id="server-delete-modal" class="modal hidden">
+  <div class="modal-content">
+    <p id="server-delete-text">¿Eliminar este servidor?</p>
+    <div style="margin-top:20px">
+      <button id="server-delete-yes" class="button red">Eliminar</button>
+      <button id="server-delete-no"  class="button gray" style="margin-left:10px">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+
+{% endblock %} {% block scripts %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const form   = document.getElementById("server-form");
+  const tbody  = document.getElementById("servers-table-body");
+
+  // Modal (una sola vez)
+  const modal  = document.getElementById("server-delete-modal");
+  const textEl = document.getElementById("server-delete-text");
+  const btnYes = document.getElementById("server-delete-yes");
+  const btnNo  = document.getElementById("server-delete-no");
+  let pendingForm = null;
+
+  const escapeHtml = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => ({
+      "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+    }[c]));
+
+  function showDeleteModal(name, ip, formEl) {
+    pendingForm = formEl;
+    textEl.innerHTML = `¿Eliminar el servidor <b>${escapeHtml(name)}</b> (${escapeHtml(ip)})?`;
+    modal.classList.remove("hidden");
+  }
+  function hideDeleteModal() {
+    modal.classList.add("hidden");
+    pendingForm = null;
+  }
+
+  btnYes.addEventListener("click", () => {
+    if (pendingForm) pendingForm.submit(); // envía realmente
+    hideDeleteModal();
+  });
+  btnNo.addEventListener("click", hideDeleteModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) hideDeleteModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideDeleteModal(); });
+
+  // Event delegation para TODOS los botones eliminar (sin {once:true})
+  tbody.addEventListener("click", (e) => {
+    const btn  = e.target.closest("button[type='submit']");
+    const formEl = e.target.closest("form.delete-server-form");
+    if (!btn || !formEl) return;         // no es el botón de eliminar
+    e.preventDefault();                   // bloquea envío
+    const name = formEl.dataset.name || "";
+    const ip   = formEl.dataset.ip || "";
+    showDeleteModal(name, ip, formEl);
+  });
+
+  function cargarServidores() {
+    fetch("/api/servers")
+      .then((res) => res.json())
+      .then((data) => {
+        tbody.innerHTML = "";
+        data.servers.forEach((server) => {
+          const row = document.createElement("tr");
+          row.innerHTML = `
+            <td>${server.name}</td>
+            <td>${server.ip}</td>
+            <td>${server.username}</td>
+            <td>
+              <span class="${server.activo ? "badge badge-active" : "badge"}">
+                ${server.activo ? "Activo" : "Inactivo"}
+              </span>
+            </td>
+            <td>
+              <form method="POST"
+                    action="/api/servers/delete/${server.id}"
+                    class="delete-server-form"
+                    data-name="${server.name}"
+                    data-ip="${server.ip}">
+                <button style="min-width:100px" class="button gray" type="submit">
+                  <i class="fa-solid fa-trash" style="margin-right:6px;"></i> Eliminar
+                </button>
+              </form>
+            </td>
+          `;
+          tbody.appendChild(row);
+        });
+        // 🔹 No necesitamos reenganchar listeners por fila; el delegado en <tbody> ya cubre todo.
+      })
+      .catch((err) => console.error("Error cargando servidores:", err));
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const data = new FormData(form);
+    fetch("/api/servers", { method: "POST", body: new URLSearchParams(data) })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) { form.reset(); cargarServidores(); }
+        else { alert("Error: " + data.message); }
+      });
+  });
+
+  cargarServidores();
+});
+</script>
+
+{% endblock %}

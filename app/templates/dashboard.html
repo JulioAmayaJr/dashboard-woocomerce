@@ -1,0 +1,49 @@
+{% extends "base.html" %} {% block title %}Dashboard - Cajita{% endblock %} {%
+block page_title %}Dashboard {% endblock %} 
+{% block content %}
+
+<style>
+  
+</style>
+
+<link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style/dashboard.css') }}"
+    />
+
+
+<div class="dashboard-container">
+  {% with messages = get_flashed_messages() %} {% if messages %}
+  <!-- <div class="flash-messages">
+    {% for message in messages %}
+    <div class="alert">{{ message }}</div>
+    {% endfor %}
+  </div> -->
+  {% endif %} {% endwith %}
+  <div id="custom-flash" class="flash-messages" style="display: none"></div>
+  <div class="dashboard-grid">
+    <div class="card-chart">
+      <h3>Uso de CPU</h3>
+      <canvas id="cpuLineChart"></canvas>
+    </div>
+    <div class="card-chart">
+      <h3>Uso de RAM</h3>
+      <canvas id="ramLineChart"></canvas>
+    </div>
+    <div class="card-chart">
+      <h3>Uso de Disco</h3>
+      <canvas id="diskLineChart"></canvas>
+    </div>
+    <div class="card-chart">
+      <h3>Uso de Red (KB/s)</h3>
+      <canvas id="netLineChart"></canvas>
+    </div>
+  </div>
+</div>
+
+<!-- Script para monitoreo remoto -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script src="{{ url_for('static', filename='js/monitor_remote_snippet.js') }}"></script>
+
+{% endblock %}

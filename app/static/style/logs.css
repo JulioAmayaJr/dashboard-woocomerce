@@ -1,0 +1,22 @@
+.console {
+  background-color: #0c1e3a;
+  color: #cbd5e1;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  padding: 20px;
+  height: 500px;
+  overflow-y: auto;
+  border-radius: 8px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+#log-content {
+  margin: 0;
+  white-space: pre-wrap;
+  line-height: 0.8;
+  font-family: inherit;
+  font-size: inherit;
+  flex-grow: 1;
+}
