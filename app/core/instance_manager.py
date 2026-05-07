@@ -19,18 +19,23 @@ LOCAL_INSTANCES_DIR = PROJECT_ROOT / "local_instances"
 DB_ROOT_PASSWORD = "root_local_woocommerce"
 WAIT_TIMEOUT_SECONDS = 300
 
-ESSENTIAL_PLUGIN_SLUGS = [
-    "woocommerce",
-    "elementor",
-    "woocommerce-paypal-payments",
+REQUIRED_PLUGINS = [
+    {
+        "name": "woocommerce",
+        "slug": "woocommerce",
+    },
+    {
+        "name": "Starter Templates",
+        "slug": "astra-sites",
+    },
 ]
 
 OPTIONAL_PLUGIN_SLUGS = [
-    "cartflows",
+    "elementor",
+    "woocommerce-paypal-payments",
     "woo-cart-abandonment-recovery",
     "checkout-field-editor",
     "woocommerce-payments",
-    "astra-sites",
 ]
 
 
@@ -338,27 +343,57 @@ def _fix_wordpress_permissions(instance_name):
 
 def _install_plugin(instance_name, slug, required=False):
     try:
-        _append_log(instance_name, f"Instalando plugin {slug}")
+        _append_log(instance_name, f"Validando plugin {slug}")
 
-        _run_wp_cli_retry(
+        is_installed = _run_wp_cli_retry(
             instance_name,
-            ["plugin", "install", slug, "--force"],
-            f"wp plugin install {slug}",
+            ["plugin", "is-installed", slug],
+            f"wp plugin is-installed {slug}",
             attempts=1,
-            sleep_seconds=2,
-            timeout=120,
-            fail_hard=True,
+            sleep_seconds=1,
+            timeout=60,
+            fail_hard=False,
         )
 
-        _run_wp_cli_retry(
+        if is_installed["code"] != 0:
+            _append_log(instance_name, f"Plugin {slug} no está instalado, instalando")
+            _run_wp_cli_retry(
+                instance_name,
+                ["plugin", "install", slug, "--activate", "--force"],
+                f"wp plugin install {slug} --activate",
+                attempts=1,
+                sleep_seconds=2,
+                timeout=120,
+                fail_hard=True,
+            )
+            _append_log(instance_name, f"Plugin {slug} instalado y activado")
+            return True, ""
+        else:
+            _append_log(instance_name, f"Plugin {slug} ya está instalado")
+
+        is_active = _run_wp_cli_retry(
             instance_name,
-            ["plugin", "activate", slug],
-            f"wp plugin activate {slug}",
+            ["plugin", "is-active", slug],
+            f"wp plugin is-active {slug}",
             attempts=1,
-            sleep_seconds=2,
-            timeout=90,
-            fail_hard=True,
+            sleep_seconds=1,
+            timeout=60,
+            fail_hard=False,
         )
+
+        if is_active["code"] != 0:
+            _append_log(instance_name, f"Plugin {slug} está inactivo, activando")
+            _run_wp_cli_retry(
+                instance_name,
+                ["plugin", "activate", slug],
+                f"wp plugin activate {slug}",
+                attempts=1,
+                sleep_seconds=2,
+                timeout=90,
+                fail_hard=True,
+            )
+        else:
+            _append_log(instance_name, f"Plugin {slug} ya está activo")
 
         return True, ""
     except Exception as exc:
@@ -375,8 +410,9 @@ def _install_essential_plugins(instance_name):
     installed = []
     warnings = []
 
-    for slug in ESSENTIAL_PLUGIN_SLUGS:
-        ok, warning = _install_plugin(instance_name, slug, required=False)
+    for plugin in REQUIRED_PLUGINS:
+        slug = plugin["slug"]
+        ok, warning = _install_plugin(instance_name, slug, required=True)
 
         if ok:
             installed.append(slug)

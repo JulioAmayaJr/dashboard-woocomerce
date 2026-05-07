@@ -1,0 +1,133 @@
+/**
+ * Admin styles for Checkout Field Editor
+ */
+
+.cfewp-settings-wrap {
+    margin: 20px;
+}
+
+.cfewp-master-switch {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.cfewp-master-switch .cfewp-field-item {
+    margin: 0;
+}
+
+.cfewp-master-switch .cfewp-field-label {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cfewp-settings-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.cfewp-settings-section {
+    flex: 1;
+    min-width: 300px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.cfewp-settings-section h2 {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.cfewp-fields-grid {
+    display: grid;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.cfewp-field-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cfewp-field-label {
+    font-size: 14px;
+}
+
+/* Switch styles */
+.cfewp-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.cfewp-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cfewp-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 24px;
+}
+
+.cfewp-slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+}
+
+.cfewp-switch input:checked + .cfewp-slider {
+    background-color: #2271b1;
+}
+
+.cfewp-switch input:checked + .cfewp-slider:before {
+    transform: translateX(26px);
+}
+
+/* Success message */
+.cfewp-save-success {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #46b450;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    display: none;
+    z-index: 9999;
+}
+
+.cfewp-settings-container-wrapper {
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.cfewp-settings-wrap::after {
+    content: "";
+    display: table;
+    clear: both;
+}

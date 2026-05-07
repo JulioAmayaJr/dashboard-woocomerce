@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mariadb:11
+    container_name: woo_julio_shop_0004_db
+    restart: unless-stopped
+    environment:
+      MARIADB_ROOT_PASSWORD: root_local_woocommerce
+      MARIADB_DATABASE: woo_db_0004
+      MARIADB_USER: woo_user_0004
+      MARIADB_PASSWORD: yy4ZUwZfmo8Qwie8
+    volumes:
+      - ./db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.2-apache
+    container_name: woo_julio_shop_0004
+    restart: unless-stopped
+    depends_on:
+      - db
+    ports:
+      - "8084:80"
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: woo_db_0004
+      WORDPRESS_DB_USER: woo_user_0004
+      WORDPRESS_DB_PASSWORD: yy4ZUwZfmo8Qwie8
+    volumes:
+      - ./wp_data:/var/www/html

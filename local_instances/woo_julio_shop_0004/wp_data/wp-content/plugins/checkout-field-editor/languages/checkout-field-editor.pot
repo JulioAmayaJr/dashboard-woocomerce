@@ -1,0 +1,109 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Checkout Field Editor\n"
+"POT-Creation-Date: 2025-05-23 18:31-0700\n"
+"PO-Revision-Date: 2025-05-23 18:10-0700\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 3.6\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-KeywordsList: __;_e;_n;_x;_ex;_nx;_n_noop;_nx_noop;esc_attr__;esc_attr_e;esc_attr_x;esc_html__;esc_html_e;esc_html_x;translate_nooped_plural\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: includes/class-cfewp-admin.php:58 includes/class-cfewp-admin.php:71
+msgid "First Name"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:59 includes/class-cfewp-admin.php:72
+msgid "Last Name"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:60
+msgid "Email"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:61 includes/class-cfewp-admin.php:73
+msgid "Company"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:62 includes/class-cfewp-admin.php:74
+msgid "Address Line 1"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:63 includes/class-cfewp-admin.php:75
+msgid "Address Line 2"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:64 includes/class-cfewp-admin.php:76
+msgid "City"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:65 includes/class-cfewp-admin.php:77
+msgid "Zip Code / Postcode"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:66 includes/class-cfewp-admin.php:78
+msgid "Country"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:67 includes/class-cfewp-admin.php:79
+msgid "State"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:68
+msgid "Phone"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:82
+msgid "Order Comments"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:86
+msgid "Checkout Field Editor for WooCommerce"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:89
+msgid "- If the switch is On (blue), the field will be disabled. If it is Off (gray), the field will not be disabled."
+msgstr ""
+
+#: includes/class-cfewp-admin.php:91
+msgid "- Note: The Billing First Name, Last Name, and Email fields are typically required by WooCommerce. Disabling them might cause checkout validation issues."
+msgstr ""
+
+#: includes/class-cfewp-admin.php:106
+msgid "Disable All Fields"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:119
+msgid "Billing Fields"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:145
+msgid "Shipping Fields"
+msgstr ""
+
+#: includes/class-cfewp-admin.php:171
+msgid "Additional Fields"
+msgstr ""
+
+#: includes/class-cfewp-helper.php:57
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: includes/class-cfewp-helper.php:68 includes/class-cfewp-helper.php:69
+msgid "Checkout Fields"
+msgstr ""
+
+#: includes/class-cfewp-helper.php:93
+#, php-format
+msgid "Thank you for installing Checkout Field Editor. Please <a href=\"%s\">configure your settings</a> to start customizing your checkout fields."
+msgstr ""
+
+#: includes/class-cfewp-helper.php:107
+msgid "Settings"
+msgstr ""

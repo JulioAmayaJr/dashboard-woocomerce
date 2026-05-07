@@ -619,6 +619,20 @@ window.addEventListener("click", function (event) {
       return String(text || "").replaceAll('"', "&quot;");
     }
 
+    function showFrontendError(message) {
+      const flashBox = document.getElementById("custom-flash");
+      if (!flashBox) return;
+      flashBox.className = "error";
+      flashBox.textContent = message;
+      flashBox.style.whiteSpace = "pre-wrap";
+      flashBox.style.display = "block";
+      setTimeout(() => flashBox.classList.add("show"), 10);
+      setTimeout(() => {
+        flashBox.classList.remove("show");
+        setTimeout(() => (flashBox.style.display = "none"), 400);
+      }, 9000);
+    }
+
     function renderPaginatedInstances(instances) {
       const tbody = document.querySelector(".site-table tbody");
       tbody.innerHTML = "";
@@ -679,7 +693,7 @@ window.addEventListener("click", function (event) {
 
             document.getElementById("credentialsModal").classList.remove("hidden");
           } catch (error) {
-            alert(`Error: ${error.message}`);
+            showFrontendError(`Error: ${error.message}`);
           }
         });
       });
@@ -698,14 +712,14 @@ window.addEventListener("click", function (event) {
             const logs = (data.installation_logs || []).length
               ? `\n\nLogs:\n- ${(data.installation_logs || []).join("\n- ")}`
               : "";
-            alert(
+            showFrontendError(
               `Estado: ${data.status || "-"}\n` +
               `Paso: ${data.installation_step || "-"}\n` +
               `Progreso: ${data.installation_progress ?? "-"}%\n` +
               `Error: ${data.last_error || "Sin detalle"}${warnings}${logs}`
             );
           } catch (error) {
-            alert(`Error: ${error.message}`);
+            showFrontendError(`Error: ${error.message}`);
           }
         });
       });
@@ -765,7 +779,7 @@ window.addEventListener("click", function (event) {
           refreshInstances();
         }
       } catch (error) {
-        alert("Error al crear la tienda: " + error.message);
+        showFrontendError("Error al crear la tienda: " + error.message);
       } finally {
         hideLoadingModal();
       }
